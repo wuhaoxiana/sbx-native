@@ -181,7 +181,7 @@ install_service () {
     devil www add ${USERNAME}.${CURRENT_DOMAIN} nodejs /usr/local/bin/node24 > /dev/null 2>&1
     [ -d "$WORKDIR" ] || mkdir -p "$WORKDIR"
     $COMMAND "${WORKDIR}/app.js" "https://00.ssss.nyc.mn/sb.js" > /dev/null 2>&1
-    $COMMAND "${WORKDIR}/public/index.html" "https://raw.githubusercontent.com/eooce/node-ws/main/index.html" > /dev/null 2>&1
+    $COMMAND "${WORKDIR}/public/index.html" "https://raw.githubusercontent.com/wuhaoxiana/sbx-native/refs/heads/serv00/ct8/index.html" > /dev/null 2>&1
     cat > ${WORKDIR}/.env <<EOF
 UUID=${UUID}
 SUB_PATH=${SUB_PATH}
@@ -247,7 +247,7 @@ menu() {
   echo  "==============="
   red "0. 退出脚本"
   echo "==========="
-  reading "请输入选择(0-5): " choice
+  reading "请输入选择(0-4): " choice
   echo ""
   case "${choice}" in
       1) install_singbox;;
@@ -255,7 +255,7 @@ menu() {
       3) show_nodes ;; 
       4) reset_system ;;
       0) exit 0 ;;
-      *) red "无效的选项，请输入 0 到 5" ;;
+      *) red "无效的选项，请输入 0 到 4" ;;
   esac
 }
 menu
