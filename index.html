@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PfotenRetter e.V. – Wir retten Streunertiere</title>
+<meta name="description" content="PfotenRetter e.V. – Gemeinsam gegen das Leid streunender Tiere. Rettung, medizinische Versorgung, Kastration und Vermittlung in liebevolle Zuhause.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange-700:#C93F00;
+    --orange-600:#E8590C;
+    --orange-500:#F26B21;
+    --orange-400:#FF7A1A;
+    --orange-300:#FF9826;
+    --orange-200:#FFBE7A;
+    --orange-100:#FFE5CC;
+    --orange-50:#FFF4EA;
+    --cream:#FFFBF5;
+    --brown-900:#381F0F;
+    --brown-700:#5C3A1E;
+    --brown-500:#8A5A33;
+    --white:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(201,63,0,.08);
+    --shadow-md:0 10px 30px rgba(201,63,0,.14);
+    --shadow-lg:0 20px 50px rgba(201,63,0,.18);
+    --radius:18px;
+    --radius-lg:28px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito','Segoe UI',sans-serif;
+    color:var(--brown-900);
+    background:var(--cream);
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Quicksand',sans-serif;line-height:1.25;}
+  .container{max-width:1160px;margin:0 auto;padding:0 24px;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;}
+  .accent{color:var(--orange-600);}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,251,245,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--orange-100);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    height:72px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Quicksand';font-weight:700;font-size:1.25rem;}
+  .logo-badge{
+    width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,var(--orange-500),var(--orange-300));
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-links{display:flex;gap:6px;list-style:none;}
+  .nav-links a{
+    display:block;padding:9px 15px;border-radius:999px;
+    font-weight:700;font-size:.95rem;color:var(--brown-700);
+    transition:all .25s ease;
+  }
+  .nav-links a:hover{background:var(--orange-50);color:var(--orange-600);}
+  .nav-links a.active{background:var(--orange-500);color:#fff;box-shadow:var(--shadow-sm);}
+  .nav-cta{
+    background:var(--orange-600);color:#fff !important;
+    padding:10px 20px !important;border-radius:999px;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-cta:hover{background:var(--orange-700) !important;color:#fff !important;transform:translateY(-1px);}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .hamburger span{width:26px;height:3px;border-radius:3px;background:var(--brown-900);transition:.3s;}
+
+  /* ---------- Pages ---------- */
+  .page{display:none;animation:pageIn .5s ease both;}
+  .page.active{display:block;}
+  @keyframes pageIn{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  section{padding:64px 0;}
+  .section-tag{
+    display:inline-block;padding:6px 16px;border-radius:999px;
+    background:var(--orange-100);color:var(--orange-700);
+    font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .section-title{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;color:var(--brown-900);}
+  .section-sub{max-width:680px;margin:14px auto 0;color:var(--brown-500);font-size:1.05rem;}
+  .center{text-align:center;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(circle at 85% 20%, rgba(255,152,38,.28), transparent 42%),
+      radial-gradient(circle at 8% 85%, rgba(255,190,122,.35), transparent 45%),
+      linear-gradient(160deg, var(--orange-50) 0%, var(--cream) 60%, #FFE9D6 100%);
+    padding:96px 0 110px;
+    overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:'';position:absolute;font-size:4.2rem;opacity:.14;pointer-events:none;
+  }
+  .hero::before{content:'🐾';top:88px;left:6%;transform:rotate(-18deg);animation:floaty 6s ease-in-out infinite;}
+  .hero::after{content:'🐾';bottom:60px;right:7%;transform:rotate(22deg);animation:floaty 7s ease-in-out 1.2s infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-18deg);}50%{transform:translateY(-16px) rotate(-10deg);}}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .hero h1{
+    font-size:clamp(2.2rem,4.6vw,3.3rem);
+    font-weight:800;color:var(--brown-900);margin-bottom:20px;
+  }
+  .hero h1 .highlight{
+    color:var(--orange-600);position:relative;white-space:nowrap;
+  }
+  .hero h1 .highlight::after{
+    content:'';position:absolute;left:0;right:0;bottom:4px;height:12px;
+    background:var(--orange-200);opacity:.55;z-index:-1;border-radius:6px;
+  }
+  .hero p.lead{font-size:1.15rem;color:var(--brown-500);max-width:560px;margin-bottom:34px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 28px;border-radius:999px;font-weight:800;font-size:1rem;
+    border:2px solid transparent;cursor:pointer;transition:all .25s ease;
+    font-family:'Nunito',sans-serif;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--orange-500),var(--orange-400));color:#fff;box-shadow:var(--shadow-md);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);background:linear-gradient(135deg,var(--orange-600),var(--orange-500));}
+  .btn-outline{background:transparent;border-color:var(--orange-400);color:var(--orange-700);}
+  .btn-outline:hover{background:var(--orange-50);transform:translateY(-3px);}
+  .hero-art{
+    position:relative;display:flex;justify-content:center;
+  }
+  .hero-card{
+    background:#fff;border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg);padding:30px 34px;text-align:center;
+    max-width:400px;width:100%;position:relative;
+    border:1px solid var(--orange-100);
+  }
+  .hero-card .animal{
+    font-size:5.4rem;display:block;margin-bottom:8px;
+    filter:drop-shadow(0 10px 14px rgba(201,63,0,.25));
+  }
+  .hero-card h3{font-size:1.45rem;color:var(--orange-600);margin-bottom:4px;}
+  .hero-card p{color:var(--brown-500);font-size:.98rem;}
+  .hero-card .badge{
+    position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+    background:var(--orange-600);color:#fff;font-size:.78rem;font-weight:800;
+    padding:7px 16px;border-radius:999px;box-shadow:var(--shadow-md);
+    letter-spacing:.04em;white-space:nowrap;
+  }
+  .float-chip{
+    position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow-md);
+    padding:10px 16px;font-weight:700;font-size:.88rem;display:flex;gap:8px;align-items:center;
+    border:1px solid var(--orange-100);
+  }
+  .float-chip.chip-1{top:-24px;right:0;animation:floaty 5s ease-in-out infinite;}
+  .float-chip.chip-2{bottom:-22px;left:-10px;animation:floaty 6s ease-in-out 1s infinite;}
+
+  /* ---------- Stats ---------- */
+  .stats-bar{
+    background:linear-gradient(135deg,var(--orange-600),var(--orange-400));
+    border-radius:var(--radius-lg);padding:44px 40px;margin-top:-52px;position:relative;z-index:5;
+    box-shadow:var(--shadow-lg);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center;
+  }
+  .stat h3{font-size:clamp(1.7rem,3vw,2.3rem);color:#fff;font-weight:800;}
+  .stat p{color:rgba(255,255,255,.92);font-weight:600;font-size:.95rem;margin-top:4px;}
+  .stat small{display:block;color:rgba(255,255,255,.75);font-size:.8rem;}
+
+  /* ---------- Generic cards ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:30px 28px;
+    box-shadow:var(--shadow-sm);border:1px solid var(--orange-50);
+    transition:all .28s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+  .card .icon{
+    width:58px;height:58px;border-radius:16px;font-size:1.8rem;
+    background:var(--orange-50);border:1px solid var(--orange-100);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+  }
+  .card h3{font-size:1.15rem;margin-bottom:10px;color:var(--brown-900);}
+  .card p{color:var(--brown-500);font-size:.96rem;}
+
+  /* ---------- Page 2: Problem ---------- */
+  .problem-num{
+    color:var(--orange-300);font-family:'Quicksand';font-weight:800;font-size:2.9rem;line-height:1;margin-bottom:14px;
+  }
+  .quote-block{
+    background:linear-gradient(135deg,var(--orange-50),var(--cream));
+    border-left:5px solid var(--orange-500);
+    border-radius:0 var(--radius) var(--radius) 0;
+    padding:34px 38px;margin-top:56px;
+  }
+  .quote-block p{font-size:1.28rem;font-family:'Quicksand';font-weight:600;color:var(--brown-700);}
+  .quote-block span{display:block;margin-top:14px;color:var(--brown-500);font-size:.98rem;font-family:'Nunito';font-weight:600;}
+
+  /* ---------- Page 3: Timeline ---------- */
+  .timeline{position:relative;margin-top:52px;max-width:820px;margin-left:auto;margin-right:auto;}
+  .timeline::before{
+    content:'';position:absolute;left:32px;top:8px;bottom:8px;width:4px;border-radius:4px;
+    background:linear-gradient(180deg,var(--orange-300),var(--orange-600));
+  }
+  .tl-step{position:relative;padding:0 0 36px 92px;}
+  .tl-step:last-child{padding-bottom:0;}
+  .tl-dot{
+    position:absolute;left:9px;top:2px;width:50px;height:50px;border-radius:16px;
+    background:#fff;border:2px solid var(--orange-400);
+    display:flex;align-items:center;justify-content:center;font-size:1.45rem;
+    box-shadow:var(--shadow-sm);
+  }
+  .tl-step h4{font-size:1.12rem;color:var(--orange-700);margin-bottom:4px;}
+  .tl-step p{color:var(--brown-500);font-size:.96rem;max-width:620px;}
+  .tl-step .days{
+    display:inline-block;font-size:.75rem;font-weight:800;color:var(--orange-600);
+    background:var(--orange-100);border-radius:999px;padding:3px 12px;margin-bottom:6px;
+    letter-spacing:.05em;text-transform:uppercase;
+  }
+
+  /* ---------- Page 4: Animals / Stories ---------- */
+  .animal-card{overflow:hidden;padding:0;text-align:center;}
+  .animal-photo{
+    height:190px;display:flex;align-items:center;justify-content:center;
+    font-size:5rem;background:linear-gradient(160deg,var(--orange-100),#fff);
+    border-bottom:1px solid var(--orange-100);
+  }
+  .animal-body{padding:22px 22px 26px;}
+  .animal-body h3{font-size:1.25rem;}
+  .animal-meta{display:flex;justify-content:center;gap:12px;margin:10px 0 12px;font-size:.85rem;font-weight:700;color:var(--brown-500);flex-wrap:wrap;}
+  .animal-meta span{background:var(--orange-50);border:1px solid var(--orange-100);border-radius:999px;padding:3px 12px;}
+  .animal-body p{color:var(--brown-500);font-size:.93rem;margin-bottom:16px;}
+  .btn-small{
+    display:inline-block;padding:9px 22px;border-radius:999px;
+    background:var(--orange-500);color:#fff;font-weight:800;font-size:.9rem;
+    transition:all .25s ease;
+  }
+  .btn-small:hover{background:var(--orange-600);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+  .story-card{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;text-align:left;}
+  .story-pet{
+    width:150px;height:150px;border-radius:50%;font-size:4rem;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,var(--orange-100),var(--orange-50));
+    border:3px solid var(--orange-200);
+  }
+  .story-card h3{color:var(--orange-700);margin-bottom:8px;}
+  .story-card h3 small{color:var(--brown-500);font-weight:600;font-size:.85rem;display:block;margin-top:2px;}
+  .story-card p{color:var(--brown-500);font-size:.95rem;}
+
+  /* ---------- Page 5: Help ---------- */
+  .donate-card{padding:30px 26px;text-align:center;position:relative;}
+  .donate-card .amount{font-family:'Quicksand';font-weight:800;font-size:2.1rem;color:var(--orange-600);}
+  .donate-card .amount small{font-size:.95rem;color:var(--brown-500);font-weight:600;}
+  .donate-card p{color:var(--brown-500);font-size:.92rem;margin:10px 0 16px;}
+  .donate-card.featured{border:2px solid var(--orange-500);box-shadow:var(--shadow-md);background:linear-gradient(180deg,#fff,var(--orange-50));}
+  .ribbon{
+    position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--orange-600);color:#fff;font-size:.72rem;font-weight:800;
+    padding:5px 14px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  }
+  .bank-box{
+    background:var(--brown-900);color:#fff;border-radius:var(--radius);
+    padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    flex-wrap:wrap;margin-top:44px;
+  }
+  .bank-box code{
+    font-family:'Quicksand';font-size:1.15rem;font-weight:700;color:var(--orange-300);
+    background:rgba(255,255,255,.08);padding:10px 20px;border-radius:12px;display:inline-block;
+  }
+  .bank-box p{color:rgba(255,255,255,.85);font-size:.95rem;}
+  .help-list{list-style:none;display:grid;gap:12px;margin-top:6px;}
+  .help-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#fff;border:1px solid var(--orange-50);box-shadow:var(--shadow-sm);
+    border-radius:14px;padding:14px 18px;
+  }
+  .help-list .icon{font-size:1.4rem;}
+  .help-list strong{display:block;color:var(--brown-900);}
+  .help-list span{color:var(--brown-500);font-size:.93rem;}
+
+  /* ---------- Form ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start;}
+  form.contact-form{
+    background:#fff;border-radius:var(--radius-lg);padding:38px;
+    box-shadow:var(--shadow-md);border:1px solid var(--orange-50);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block;font-weight:800;font-size:.92rem;margin-bottom:7px;color:var(--brown-700);}
+  .form-group input,.form-group select,.form-group textarea{
+    width:100%;padding:13px 16px;border-radius:12px;
+    border:2px solid var(--orange-100);background:var(--cream);
+    font-family:'Nunito',sans-serif;font-size:.98rem;color:var(--brown-900);
+    transition:border-color .2s ease;
+  }
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+    outline:none;border-color:var(--orange-500);background:#fff;
+  }
+  .form-group textarea{min-height:130px;resize:vertical;}
+  .form-success{
+    display:none;background:#E7F6EC;border:2px solid #7BC796;color:#1D6B3A;
+    border-radius:14px;padding:16px 20px;font-weight:700;margin-top:18px;
+  }
+  .contact-info .card{margin-bottom:20px;}
+  .contact-info .card h4{color:var(--orange-700);margin-bottom:8px;}
+  .contact-info .card p{color:var(--brown-500);font-size:.95rem;margin-bottom:4px;}
+  .contact-info .card .icon{margin-bottom:12px;}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px;margin:0 auto;}
+  .faq-item{
+    background:#fff;border:1px solid var(--orange-50);border-radius:16px;
+    box-shadow:var(--shadow-sm);margin-bottom:14px;overflow:hidden;
+  }
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:20px 24px;cursor:pointer;font-weight:800;font-size:1.02rem;
+    color:var(--brown-900);font-family:'Quicksand',sans-serif;
+    background:none;border:none;width:100%;text-align:left;
+  }
+  .faq-q .arrow{color:var(--orange-500);font-size:1.25rem;transition:transform .3s;flex-shrink:0;}
+  .faq-item.open .arrow{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{padding:0 24px 22px;color:var(--brown-500);font-size:.96rem;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--brown-900);color:rgba(255,255,255,.85);margin-top:40px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;padding:60px 0 40px;}
+  .footer-grid h4{color:#fff;font-size:1.05rem;margin-bottom:16px;}
+  .footer-grid p{font-size:.92rem;margin-bottom:10px;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid ul li{margin-bottom:9px;}
+  .footer-grid ul a{font-size:.93rem;transition:color .2s;}
+  .footer-grid ul a:hover{color:var(--orange-300);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.14);
+    padding:20px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-size:.85rem;color:rgba(255,255,255,.6);
+  }
+  .footer-badge{
+    display:inline-flex;align-items:center;gap:8px;font-family:'Quicksand';
+    font-weight:700;font-size:1.1rem;color:#fff;margin-bottom:14px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .grid-3{grid-template-columns:1fr 1fr;}
+    .hero-inner{grid-template-columns:1fr;text-align:center;}
+    .hero p.lead{margin-left:auto;margin-right:auto;}
+    .btn-row{justify-content:center;}
+    .stats-bar{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .hamburger{display:flex;}
+    .nav-links{
+      position:fixed;top:72px;left:0;right:0;flex-direction:column;
+      background:var(--cream);padding:18px 24px 26px;gap:8px;
+      box-shadow:var(--shadow-md);border-bottom:1px solid var(--orange-100);
+      transform:translateY(-130%);transition:transform .35s ease;z-index:99;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .nav-links a{padding:12px 16px;border-radius:12px;}
+    .grid-4,.grid-3,.grid-2{grid-template-columns:1fr;}
+    .stats-bar{grid-template-columns:1fr 1fr;padding:36px 24px;}
+    .form-row{grid-template-columns:1fr;}
+    .timeline::before{left:24px;}
+    .tl-step{padding-left:78px;}
+    .tl-dot{width:44px;height:44px;font-size:1.2rem;left:6px;border-radius:14px;}
+    .story-card{grid-template-columns:1fr;text-align:center;}
+    .story-pet{margin:0 auto;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero{padding:72px 0 90px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo" onclick="showPage('home');return false;">
+      <span class="logo-badge">🐾</span>
+      PfotenRetter
+    </a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" data-page="home" class="active" onclick="showPage('home');return false;">Startseite</a></li>
+        <li><a href="#" data-page="problem" onclick="showPage('problem');return false;">Das Problem</a></li>
+        <li><a href="#" data-page="arbeit" onclick="showPage('arbeit');return false;">Unsere Arbeit</a></li>
+        <li><a href="#" data-page="geschichten" onclick="showPage('geschichten');return false;">Glücksgeschichten</a></li>
+        <li><a href="#" data-page="helfen" onclick="showPage('helfen');return false;" class="nav-cta">Jetzt helfen ❤️</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= SEITE 1: STARTSEITE ================= -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="section-tag">Tierschutzverein seit 2011</span>
+        <h1>Jede Pfote zählt –<br><span class="highlight">Gemeinsam retten wir Leben</span></h1>
+        <p class="lead">
+          Tausende Hunde, Katzen und andere Tiere kämpfen Tag für Tag auf unseren Straßen ums Überleben –
+          verletzt, krank, ausgesetzt und vergessen. <strong>PfotenRetter e.V.</strong> holt sie von der Straße,
+          pflegt sie gesund und schenkt ihnen ein liebevolles Zuhause.
+        </p>
+        <div class="btn-row">
+          <a href="#" class="btn btn-primary" onclick="showPage('helfen');return false;">🐾 Jetzt Spenden</a>
+          <a href="#" class="btn btn-outline" onclick="showPage('arbeit');return false;">Unsere Arbeit entdecken</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="float-chip chip-1">✅ 850 Tiere vermittelt</div>
+        <div class="float-chip chip-2">💛 300 Ehrenamtliche</div>
+        <div class="hero-card">
+          <span class="badge">Gerettet aus der Not</span>
+          <span class="animal">🐶</span>
+          <h3>„Luna"</h3>
+          <p>Gefunden im Januar bei −10 °C – heute glücklich bei Familie Berger.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats-bar">
+      <div class="stat"><h3><span class="counter" data-target="1200">0</span>+</h3><p>Tiere gerettet</p><small>seit 2011</small></div>
+      <div class="stat"><h3><span class="counter" data-target="850">0</span></h3><p>Vermittelt in neue Familien</p><small>in ganz Deutschland</small></div>
+      <div class="stat"><h3><span class="counter" data-target="1600">0</span>+</h3><p>Kastrationen finanziert</p><small>bei Streunerkatzen &amp; -hunden</small></div>
+      <div class="stat"><h3><span class="counter" data-target="300">0</span></h3><p>Ehrenamtliche Helfer</p><small>in 12 Städten</small></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Unsere Mission</span>
+        <h2 class="section-title">Warum wir jeden Tag aufstehen</h2>
+        <p class="section-sub">
+          Wir glauben: Kein Tier verdient es, auf der Straße zu leben. Mit Rettungsaktionen, medizinischer
+          Versorgung, Kastrationen und Aufklärungsarbeit schaffen wir eine Welt, in der kein Fellknäuel
+          mehr allein ist.
+        </p>
+      </div>
+      <div class="grid-3" style="margin-top:44px;">
+        <div class="card">
+          <div class="icon">🚑</div>
+          <h3>Aktive Rettung</h3>
+          <p>Unser Einsatzteam rückt bei Notrufen aus – ob verletzter Hund auf der Autobahn oder verlassene
+          Katzenfamilie im Keller. Wir fangen, versorgen und sichern jedes Tier.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Pflege &amp; Vermittlung</h3>
+          <p>Bei uns und in liebevollen Pflegestellen können die Tiere zur Ruhe kommen. Danach suchen wir
+          passende Familien – mit Schutzvertrag und Nachbetreuung.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📣</div>
+          <h3>Aufklärung</h3>
+          <p>Mit Schulprojekten, Kampagnen und Beratung verhindern wir, dass Tiere erst auf der Straße landen.
+          Denn Vorbeugung ist der beste Schutz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="quote-block">
+        <p>„Ein Tier zu retten bedeutet nicht, die Welt zu verändern – aber für dieses eine Tier
+        verändert sich die ganze Welt."</p>
+        <span>— Uta Reimers, 1. Vorsitzende von PfotenRetter e.V.</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= SEITE 2: DAS PROBLEM ================= -->
+<div class="page" id="page-problem">
+  <section>
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Das Problem</span>
+        <h2 class="section-title">Die Lage auf einen Blick</h2>
+        <p class="section-sub">
+          Streunertiere sind kein seltenes Phänomen – sie sind das sichtbare Ergebnis von Aussetzung,
+          unkontrollierter Vermehrung und fehlender Tierärztlicher Versorgung. Die Zahlen machen betroffen.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-top:48px;">
+        <div class="card center">
+          <div class="problem-num">200 Mio.</div>
+          <h3>Streunertiere weltweit</h3>
+          <p>Nach Schätzungen von Tierschutzorganisationen leben weltweit rund 200 Millionen Hunde und Katzen
+          ohne festes Zuhause.</p>
+        </div>
+        <div class="card center">
+          <div class="problem-num">350.000</div>
+          <h3>Tiere in deutschen Heimen</h3>
+          <p>So viele Hunde und Katzen warten laut Deutscher Tierschutzbund jedes Jahr in Tierheimen auf ein
+          neues Zuhause.</p>
+        </div>
+        <div class="card center">
+          <div class="problem-num">~30.000</div>
+          <h3>Aussetzungen pro Jahr</h3>
+          <p>Zehntausende Tiere werden in Deutschland jährlich einfach ausgesetzt – am Straßenrand, im Wald
+          oder an Autobahnraststätten.</p>
+        </div>
+        <div class="card center">
+          <div class="problem-num">70 %</div>
+          <h3>unkastrierte Streuner</h3>
+          <p>Ohne Kastration vermehren sich Streunerkatzen explosionsartig: Ein Katzenpaar kann in fünf Jahren
+          für über 20.000 Nachkommen sorgen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Die Ursachen</span>
+        <h2 class="section-title">Warum landen Tiere auf der Straße?</h2>
+      </div>
+      <div class="grid-2" style="margin-top:44px;">
+        <div class="card">
+          <div class="icon">🚗</div>
+          <h3>Aussetzung nach Umzug &amp; Urlaub</h3>
+          <p>„Wir ziehen um, wir haben keine Zeit, die Vermieterin erlaubt keine Tiere" – das sind die häufigsten
+          Gründe, warum Hunde angebunden oder Katzen ausgesetzt werden. Viele Tiere warten tagelang an der
+          Stelle, an der ihre Menschen sie zurückgelassen haben.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🐈</div>
+          <h3>Unkontrollierte Vermehrung</h3>
+          <p>Eine einzige unkastrierte Freigängerkatze kann innerhalb weniger Jahre für Dutzende Nachkommen
+          sorgen. Ohne Kastrationsprogramme wächst die Population auf den Straßen unaufhaltsam – und mit ihr
+          Hunger, Krankheit und Leid.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎁</div>
+          <h3>Tiere als Impulskauf</h3>
+          <p>Ein Welpe unter dem Weihnachtsbaum, ein Kätzchen „nur mal anschauen" – viele Tiere werden aus
+          einer Laune heraus angeschafft. Wenn der Alltag sie überfordert, landen sie auf der Straße oder im
+          Tierheim.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💶</div>
+          <h3>Not &amp; fehlende Versorgung</h3>
+          <p>Hohe Tierarztkosten, Arbeitslosigkeit oder Krankheit bringen manche Menschen an ihre Grenzen.
+          Statt Hilfe zu suchen, geben manche ihre Tiere heimlich ab. Genau hier setzt unsere Beratung an –
+          unbürokratisch und ohne Vorurteile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="quote-block">
+        <p>„Ein Streunertier hat nie jemanden gehabt, der für es gesorgt hat. Es ist geschlagen,
+        hungrig und krank – und doch wagt es wieder zu vertrauen. Das ist die größte Lektion in
+        Geduld, die mir mein Beruf je beigebracht hat."</p>
+        <span>— Dr. med. vet. Sabine Vogel, Tierärztin und Ehrenmitglied von PfotenRetter e.V.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SEITE 3: UNSERE ARBEIT ================= -->
+<div class="page" id="page-arbeit">
+  <section>
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Unsere Arbeit</span>
+        <h2 class="section-title">So helfen wir – konkret &amp; nachhaltig</h2>
+        <p class="section-sub">
+          Wir retten nicht nur, wir kümmern uns um jeden einzelnen Schritt: vom ersten Notruf bis zum
+          entspannten ersten Tag im neuen Zuhause.
+        </p>
+      </div>
+
+      <div class="grid-3" style="margin-top:48px;">
+        <div class="card">
+          <div class="icon">🚨</div>
+          <h3>Notruf &amp; Rettung</h3>
+          <p>Unsere 24-Stunden-Hotline nimmt Meldungen entgegen. Ehrenamtliche Einsatzteams fahren zu
+          verletzten oder hilflosen Tieren, sichern sie und bringen sie in die Erstversorgung.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🩺</div>
+          <h3>Medizinische Versorgung</h3>
+          <p>Jedes gerettete Tier wird tierärztlich untersucht: Wunden werden versorgt, Krankheiten behandelt,
+          Impfungen aufgefrischt und Parasiten entfernt. Niemand geht ohne Hilfe von uns weg.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💉</div>
+          <h3>Kastration &amp; Kennzeichnung</h3>
+          <p>Kastration ist der Schlüssel gegen die Überpopulation. Zusätzlich chippen wir jedes Tier und melden
+          es im Haustierregister an – so können entlaufene Tiere schnell nach Hause zurückfinden.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛏️</div>
+          <h3>Pflegestellen-Netzwerk</h3>
+          <p>Über 140 geschulte Pflegestellen geben den Tieren ein Zuhause auf Zeit, in dem sie Vertrauen
+          fassen und ihr Verhalten zeigen können – die beste Basis für eine erfolgreiche Vermittlung.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💞</div>
+          <h3>Vermittlung mit Schutzvertrag</h3>
+          <p>Wir vermitteln nur mit Schutzvertrag, gegen eine Schutzgebühr und nach einem ausführlichen
+          Kennenlernen. Nach der Vermittlung stehen wir den Familien mit Rat und Tat zur Seite.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>Prävention &amp; Aufklärung</h3>
+          <p>Schulbesuche, Infostände und Beratungssprechstunden: Wir zeigen, welche Verantwortung ein Tier
+          bedeutet – und wie man richtig hilft, wenn man ein Streunertier findet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Der Weg eines geretteten Tieres</span>
+        <h2 class="section-title">Von der Straße ins neue Zuhause</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-dot">📞</div>
+          <span class="days">Tag 0</span>
+          <h4>Der Notruf</h4>
+          <p>Ein aufmerksamer Passant meldet ein verletztes oder hilfloses Tier. Unser Koordinator prüft den
+          Einsatz und schickt das nächste freiwillige Team los.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-dot">🚑</div>
+          <span class="days">Tag 0–2</span>
+          <h4>Rettung &amp; Erstversorgung</h4>
+          <p>Das Tier wird einfühlsam gesichert und zur Partner-Tierarztpraxis gebracht. Dort werden Notfälle
+          sofort behandelt – rund um die Uhr.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-dot">🛏️</div>
+          <span class="days">Woche 1–3</span>
+          <h4>Quarantäne &amp; Stabilisierung</h4>
+          <p>Im Auffangbereich erholt sich das Tier, wird gefüttert, entwurmt und geimpft. Blutbild und
+          Untersuchungen klären den Gesundheitszustand.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-dot">💉</div>
+          <span class="days">Woche 3–6</span>
+          <h4>Kastration &amp; Chip</h4>
+          <p>Kastration, Microchip und Registrierung: Damit stoppen wir Vermehrung und helfen, das Tier
+          ein Leben lang identifizierbar zu machen.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-dot">🏡</div>
+          <span class="days">Woche 6–12</span>
+          <h4>Pflegestelle &amp; Kennenlernen</h4>
+          <p>In einer Pflegestelle zeigt sich der wahre Charakter des Tieres. Interessenten lernen das Tier
+          mehrmals kennen – wir beraten zu Haltung und Alltag.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-dot">❤️</div>
+          <span class="days">Woche 12+</span>
+          <h4>Vermittlung &amp; Nachbetreuung</h4>
+          <p>Unterzeichnung des Schutzvertrags – und ab geht's ins neue Leben! Unser Team bleibt in Kontakt
+          und hilft auch danach bei Fragen rund um das Tier.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SEITE 4: GLÜCKSGESCHICHTEN ================= -->
+<div class="page" id="page-geschichten">
+  <section>
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Vermittlungskandidaten</span>
+        <h2 class="section-title">Diese Tiere suchen dich</h2>
+        <p class="section-sub">
+          Jeder von ihnen hat eine Geschichte – und wartet jetzt auf das nächste Kapitel: ein Leben
+          in Sicherheit, mit Liebe und einem eigenen Körbchen.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-top:48px;">
+        <div class="card animal-card">
+          <div class="animal-photo">🐕</div>
+          <div class="animal-body">
+            <h3>Bruno</h3>
+            <div class="animal-meta"><span>2 Jahre</span><span>Mischling</span><span>Rüde</span></div>
+            <p>Liebt Spaziergänge und Leckerli-Training. Am liebsten tobt er mit anderen Hunden.</p>
+            <a href="#" class="btn-small" onclick="showPage('helfen');return false;">Kennenlernen</a>
+          </div>
+        </div>
+        <div class="card animal-card">
+          <div class="animal-photo">🐈⬛</div>
+          <div class="animal-body">
+            <h3>Mila</h3>
+            <div class="animal-meta"><span>1 Jahr</span><span>EKH</span><span>Kätzin</span></div>
+            <p>Schüchtern, aber mit Geduld wird sie zur kuscheligsten Katze des Hauses.</p>
+            <a href="#" class="btn-small" onclick="showPage('helfen');return false;">Kennenlernen</a>
+          </div>
+        </div>
+        <div class="card animal-card">
+          <div class="animal-photo">🐶</div>
+          <div class="animal-body">
+            <h3>Rex</h3>
+            <div class="animal-meta"><span>4 Jahre</span><span>Schäferhundmix</span><span>Rüde</span></div>
+            <p>Ein ruhiger, treuer Begleiter, der am liebsten die ganze Zeit an deiner Seite ist.</p>
+            <a href="#" class="btn-small" onclick="showPage('helfen');return false;">Kennenlernen</a>
+          </div>
+        </div>
+        <div class="card animal-card">
+          <div class="animal-photo">🐱</div>
+          <div class="animal-body">
+            <h3>Pünktchen</h3>
+            <div class="animal-meta"><span>6 Monate</span><span>Hauskatze</span><span>Kater</span></div>
+            <p>Verschmust, verspielt und immer für eine Schachtel mit Papier zu haben. Ein kleiner Clown!</p>
+            <a href="#" class="btn-small" onclick="showPage('helfen');return false;">Kennenlernen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Glücksgeschichten</span>
+        <h2 class="section-title">Gerettet. Geliebt. Zu Hause.</h2>
+        <p class="section-sub">
+          Hinter jedem geretteten Tier steckt eine Geschichte von Mut, Geduld und unendlicher Liebe.
+          Hier sind nur drei von vielen.
+        </p>
+      </div>
+
+      <div style="margin-top:48px;display:grid;gap:26px;">
+        <div class="card story-card">
+          <div class="story-pet">🐕</div>
+          <div>
+            <h3>Luna – von der Landstraße in den Familienalltag<small>Gerettet im Januar 2024 bei −10 °C</small></h3>
+            <p>Einsatzkräfte fanden Luna angeleint an einem Rastplatz – ausgesetzt, unterkühlt und völlig
+            verängstigt. Nach Wochen in der Pflegestelle hatte sie wieder Vertrauen gefasst. Heute wohnt
+            sie bei Familie Berger, schläft im Kinderzimmer auf dem Bett und begleitet Lina (8) jeden
+            Morgen zur Bushaltestelle: „Luna ist unsere beste Freundin", sagt Lina. „Sie hat uns gerettet,
+            nicht wir sie."</p>
+          </div>
+        </div>
+        <div class="card story-card">
+          <div class="story-pet">🐈⬛</div>
+          <div>
+            <h3>Milo – die Therapie-Katze<small>Gerettet mit schwerer Pfotenverletzung</small></h3>
+            <p>Milo wurde mit einer verletzten Pfote in einer Garage gefunden. Nach einer Operation und viel
+            Ruhe bei Pflegestellen-Inhaberin Frau Nowak erholte er sich vollständig. Heute lebt Milo in einer
+            Seniorenresidenz, wo er regelmäßig die Bewohner besucht: „Wenn Herr Meier traurig ist, springt
+            Milo auf seinen Schoß und schnurrt. Er spürt, wer ihn braucht", erzählt die Pflegeleitung.</p>
+          </div>
+        </div>
+        <div class="card story-card">
+          <div class="story-pet">🐶</div>
+          <div>
+            <h3>Rocky – vom Autobahn-Streuner zum Rettungshund<small>Gerettet von der Autobahn A7</small></h3>
+            <p>Drei Stunden dauerte die Rettung von Rocky, der orientierungslos zwischen den Spurrillen lief.
+            Aus dem verängstigten Mischling ist ein selbstbewusster Hund geworden: Er hat die Ausbildung zum
+            Rettungshund bestanden und sucht heute vermisste Menschen – „Er weiß genau, wie es ist, wenn
+            einen keiner findet", sagt sein Halter und Hundeführer Thomas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SEITE 5: HELFEN ================= -->
+<div class="page" id="page-helfen">
+  <section>
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">Mitmachen</span>
+        <h2 class="section-title">Wie du helfen kannst</h2>
+        <p class="section-sub">
+          Jede Hilfe zählt – egal ob groß oder klein. Spende, Ehrenamt, Pflegestelle oder einfach nur
+          teilen: Gemeinsam schaffen wir ein Zuhause für jedes Pfötchen.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-top:48px;">
+        <div class="card donate-card">
+          <div class="amount">25 €</div>
+          <h3>Futter für einen Monat</h3>
+          <p>Für eine Streunerkatze im Auffangbereich – trockenes und nasses Futter, plus ein paar
+          Extraleckerlis für den Mut.</p>
+          <a href="#" class="btn-small">Spenden</a>
+        </div>
+        <div class="card donate-card featured">
+          <span class="ribbon">Beliebt</span>
+          <div class="amount">50 €</div>
+          <h3>Impfung &amp; Entwurmung</h3>
+          <p>Deckt die Grundimmunisierung eines geretteten Tieres – der erste Schritt in ein gesundes Leben.</p>
+          <a href="#" class="btn-small">Spenden</a>
+        </div>
+        <div class="card donate-card">
+          <div class="amount">120 €</div>
+          <h3>Eine Kastration</h3>
+          <p>Verhindert ungewollten Nachwuchs bei Streunertieren und schützt ganze Katzenfamilien vor Leid.</p>
+          <a href="#" class="btn-small">Spenden</a>
+        </div>
+        <div class="card donate-card">
+          <div class="amount">350 €</div>
+          <h3>Notoperation</h3>
+          <p>Ermöglicht einem schwer verletzten Tier eine lebensrettende Operation – vom Unfallhund bis zur
+          kranken Katze.</p>
+          <a href="#" class="btn-small">Spenden</a>
+        </div>
+      </div>
+
+      <div class="bank-box">
+        <div>
+          <p><strong>Direktüberweisung</strong> – PfotenRetter e.V. – IBAN</p>
+          <p style="font-size:.85rem;opacity:.75;">Verwendungszweck: „Tierhilfe" – Spendenquittung auf Wunsch</p>
+        </div>
+        <code>DE89 3704 0044 0532 0130 00</code>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <span class="section-tag">Ehrenamt</span>
+          <h2 class="section-title">Schenke deine Zeit</h2>
+          <ul class="help-list" style="margin-top:26px;">
+            <li>
+              <span class="icon">🦮</span>
+              <div><strong>Gassigeher &amp; Kuscheleinheiten</strong>
+              <span>Zwei Stunden pro Woche reichen, um unseren Tieren im Auffangbereich den Tag zu verschönern.</span></div>
+            </li>
+            <li>
+              <span class="icon">🏡</span>
+              <div><strong>Pflegestelle werden</strong>
+              <span>Nimm ein Tier auf Zeit bei dir auf – wir übernehmen alle Kosten für Futter und Tierarzt.</span></div>
+            </li>
+            <li>
+              <span class="icon">🚐</span>
+              <div><strong>Transporte fahren</strong>
+              <span>Wir brauchen Fahrer:innen für Tierarzttermine und die Überführungen zu neuen Familien.</span></div>
+            </li>
+            <li>
+              <span class="icon">🎪</span>
+              <div><strong>Infostände &amp; Events</strong>
+              <span>Hilf bei Flohmärkten, Adventsbasaren und Aufklärungseinsätzen in deiner Stadt mit.</span></div>
+            </li>
+            <li>
+              <span class="icon">📦</span>
+              <div><strong>Sachspenden</strong>
+              <span>Decken, Transportboxen, Leinen, Napfschalen oder Futter – wir freuen uns über alles in gutem Zustand.</span></div>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <span class="section-tag">Kontakt</span>
+          <h2 class="section-title">Schreib uns</h2>
+          <form class="contact-form" id="contactForm" style="margin-top:26px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Dein Name *</label>
+                <input type="text" id="name" required placeholder="Max Mustermann">
+              </div>
+              <div class="form-group">
+                <label for="email">E-Mail *</label>
+                <input type="email" id="email" required placeholder="max@beispiel.de">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="thema">Thema</label>
+              <select id="thema">
+                <option>Ich möchte spenden</option>
+                <option>Ich möchte ehrenamtlich helfen</option>
+                <option>Ich möchte ein Tier aufnehmen</option>
+                <option>Ich habe ein Tier in Not gefunden</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="msg">Deine Nachricht *</label>
+              <textarea id="msg" required placeholder="Erzähl uns, wie du helfen möchtest …"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="border:none;width:100%;justify-content:center;">💌 Nachricht senden</button>
+            <div class="form-success" id="formSuccess">
+              ✅ Vielen Dank! Wir melden uns innerhalb von 1–2 Werktagen bei dir.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+      <div class="center">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Häufige Fragen</h2>
+      </div>
+      <div class="faq" style="margin-top:36px;">
+        <div class="faq-item">
+          <button class="faq-q">Was soll ich tun, wenn ich ein Streunertier finde?<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>Ruhe bewahren und das Tier nicht erschrecken. Sichere es, wenn möglich, und rufe unsere
+          Notruf-Hotline 0800 123 45 67 an. Schicke uns gerne ein Foto und den genauen Fundort – wir koordinieren
+          die weitere Rettung und prüfen per Chip, ob das Tier vermisst gemeldet ist.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Kann ich das Tier direkt nach dem Fund adoptieren?<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>Gerne! Zuerst muss das Tier tierärztlich untersucht und möglichst auf einen Chip geprüft
+          werden – vielleicht sucht schon jemand sein geliebtes Tier. Danach durchläuft es die Vermittlung mit
+          Schutzvertrag. Wir unterstützen dich auf dem ganzen Weg.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Was kostet es, ein Tier von euch aufzunehmen?<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>Die Schutzgebühr beträgt 180 € für Hunde und 120 € für Katzen. Sie deckt Tierarztkosten,
+          Impfungen, Kastration und Chip – und verhindert, dass Tiere an unseriöse Interessenten gehen. Die
+          Gebühr ist keine Kaufgebühr, sondern eine Unterstützung für das nächste zu rettende Tier.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Kann ich auch ohne Zeit ehrenamtlich helfen?<span class="arrow">＋</span></button>
+          <div class="faq-a"><p>Auf jeden Fall! Du kannst Bundespfoten-Fan werden, Futterpatenschaften übernehmen,
+          Sachspenden vorbeibringen oder unseren Aufruf teilen. Schon ein online geteilter Vermittlungsaufruf
+          kann einem Tier das passende Zuhause bringen.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-badge"><span class="logo-badge">🐾</span> PfotenRetter e.V.</div>
+        <p>Wir setzen uns seit 2011 für die Rettung, Versorgung und Vermittlung von Streunertieren ein –
+        ehrenamtlich, überparteilich und mit ganzem Herzen.</p>
+        <p>📞 Notruf-Hotline: <strong style="color:var(--orange-300);">0800 123 45 67</strong> (täglich, 24 h)</p>
+      </div>
+      <div>
+        <h4>Schnellzugriff</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home');return false;">Startseite</a></li>
+          <li><a href="#" onclick="showPage('problem');return false;">Das Problem</a></li>
+          <li><a href="#" onclick="showPage('arbeit');return false;">Unsere Arbeit</a></li>
+          <li><a href="#" onclick="showPage('geschichten');return false;">Glücksgeschichten</a></li>
+          <li><a href="#" onclick="showPage('helfen');return false;">Jetzt helfen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt &amp; Adresse</h4>
+        <p>PfotenRetter e.V.<br>Musterstraße 12<br>10115 Berlin</p>
+        <p>✉️ hallo@pfotenretter.de</p>
+        <p>🕘 Bürozeiten: Mo–Fr, 9–17 Uhr</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 PfotenRetter e.V. – Alle Rechte vorbehalten.</span>
+      <span>Impressum &nbsp;·&nbsp; Datenschutz &nbsp;·&nbsp; AGB &nbsp;·&nbsp; Mit 🧡 programmiert</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const pages = ['home','problem','arbeit','geschichten','helfen'];
+
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-'+id).classList.add('active');
+    document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === id);
+    });
+    document.getElementById('navLinks').classList.remove('open');
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(id === 'home'){ startCounters(); }
+    if(id === 'helfen'){ setTimeout(animateFaqs, 100); }
+  }
+
+  function toggleMenu(){
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  /* ---------- Zähler-Animation ---------- */
+  let countersStarted = false;
+  function startCounters(){
+    if(countersStarted) return;
+    countersStarted = true;
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = +el.dataset.target;
+      const dur = 1400;
+      const start = performance.now();
+      function tick(now){
+        const t = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased).toLocaleString('de-DE');
+        if(t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  startCounters();
+
+  /* ---------- FAQ ---------- */
+  function animateFaqs(){
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const q = item.querySelector('.faq-q');
+      const a = item.querySelector('.faq-a');
+      if(q.onclick) return; // bereits verdrahtet
+      q.onclick = () => {
+        const open = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-a').style.maxHeight = null;
+        });
+        if(!open){
+          item.classList.add('open');
+          a.style.maxHeight = a.scrollHeight + 'px';
+        }
+      };
+    });
+  }
+
+  /* ---------- Kontaktformular ---------- */
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 6000);
+  });
+
+  /* ---------- URL-Parameter (z.B. ?seite=helfen) ---------- */
+  const param = new URLSearchParams(window.location.search).get('seite');
+  if(pages.includes(param)) showPage(param);
+</script>
+</body>
+</html>
